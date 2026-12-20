@@ -3,7 +3,7 @@ import avatar from "../../images/avatar.jpg";
 import Popup from "./components/Popup/Popup.jsx";
 import NewCard from "./components/form/NewCard/NewCard.jsx";
 import EditProfile from "./components/form/EditProfile/EditProfile.jsx";
-import EditAvatar from "./components/form/EditAvatar/EditAvatar.jsx";
+import EditAvatar from "./components/form/Avatar/EditAvatar.jsx";
 import Card from "./components/Card/Card.jsx";
 
 const cards = [
