@@ -1,16 +1,27 @@
-# React + Vite
+# Alrededor de los EE.UU. (React)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web interactiva construida con React y Vite que permite explorar y compartir fotografías de distintos lugares, editar la información del perfil de usuario y gestionar "me gusta" en tiempo real mediante conexión a una API REST.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Carga inicial de la información del perfil y las tarjetas de lugares desde el servidor.
+- Edición del nombre y descripción del usuario mediante formularios controlados.
+- Actualización de la foto de avatar utilizando referencias (`useRef`).
+- Creación y eliminación de tarjetas de lugares.
+- Gestión de "me gusta" con actualización dinámica en la interfaz.
+- Visualización ampliada de imágenes en ventanas emergentes (popups).
 
-## React Compiler
+## Tecnologías utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React** (Hooks: `useState`, `useEffect`, `useContext`, `useRef`)
+- **Vite**
+- **JavaScript (ES6+)**
+- **CSS3** (Metodología BEM y diseño responsivo)
+- **API REST** (`fetch`)
 
-## Expanding the ESLint configuration
+## Instalación y uso
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Clona este repositorio en tu computadora:
+   ```bash
+   git clone git@github.com:eriverar1986/web_project_around_react.git
+   ```

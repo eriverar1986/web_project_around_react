@@ -1,10 +1,32 @@
+import { useState, useContext } from "react";
+import CurrentUserContext from "../../../../../contexts/CurrentUserContext.js";
+
 export default function NewCard() {
+  const { handleAddPlaceSubmit } = useContext(CurrentUserContext);
+
+  const [name, setName] = useState("");
+  const [link, setLink] = useState("");
+
+  function handleNameChange(e) {
+    setName(e.target.value);
+  }
+
+  function handleLinkChange(e) {
+    setLink(e.target.value);
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    handleAddPlaceSubmit({ name, link });
+  }
+
   return (
     <form
       className="popup__form"
       name="card-form"
       id="new-card-form"
       noValidate
+      onSubmit={handleSubmit}
     >
       <label className="popup__field">
         <input
@@ -16,6 +38,8 @@ export default function NewCard() {
           placeholder="Título"
           required
           type="text"
+          value={name}
+          onChange={handleNameChange}
         />
         <span className="popup__error place-name-error"></span>
       </label>
@@ -27,6 +51,8 @@ export default function NewCard() {
           placeholder="Enlace a la imagen"
           required
           type="url"
+          value={link}
+          onChange={handleLinkChange}
         />
         <span className="popup__error place-link-error"></span>
       </label>
