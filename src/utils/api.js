@@ -11,21 +11,18 @@ class Api {
     return Promise.reject(`Error: ${res.status}`);
   }
 
-  // Obtener la información del usuario actual
   getUserInfo() {
     return fetch(`${this._baseUrl}/users/me`, {
       headers: this._headers,
     }).then(this._checkResponse);
   }
 
-  // Obtener las tarjetas iniciales
   getCardList() {
     return fetch(`${this._baseUrl}/cards`, {
       headers: this._headers,
     }).then(this._checkResponse);
   }
 
-  // Actualizar nombre y descripción del usuario
   setUserInfo({ name, about }) {
     return fetch(`${this._baseUrl}/users/me`, {
       method: "PATCH",
@@ -37,7 +34,6 @@ class Api {
     }).then(this._checkResponse);
   }
 
-  // Actualizar el avatar del usuario
   setUserAvatar({ avatar }) {
     return fetch(`${this._baseUrl}/users/me/avatar`, {
       method: "PATCH",
@@ -48,7 +44,6 @@ class Api {
     }).then(this._checkResponse);
   }
 
-  // Crear una nueva tarjeta
   addCard({ name, link }) {
     return fetch(`${this._baseUrl}/cards`, {
       method: "POST",
@@ -60,7 +55,6 @@ class Api {
     }).then(this._checkResponse);
   }
 
-  // Eliminar una tarjeta
   deleteCard(cardId) {
     return fetch(`${this._baseUrl}/cards/${cardId}`, {
       method: "DELETE",

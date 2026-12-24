@@ -10,7 +10,6 @@ function App() {
   const [cards, setCards] = useState([]);
   const [popup, setPopup] = useState(null);
 
-  // Cargar información del usuario y tarjetas iniciales al montar
   useEffect(() => {
     api
       .getUserInfo()
@@ -43,7 +42,6 @@ function App() {
       .catch((err) => console.error(err));
   }
 
-  // Actualizar foto de avatar
   function handleUpdateAvatar(data) {
     api
       .setUserAvatar(data)
@@ -54,7 +52,6 @@ function App() {
       .catch((err) => console.error(err));
   }
 
-  // Dar o quitar like a una tarjeta
   async function handleCardLike(card) {
     const isLiked = card.isLiked;
     await api
@@ -69,7 +66,6 @@ function App() {
       .catch((err) => console.error(err));
   }
 
-  // Eliminar una tarjeta
   async function handleCardDelete(card) {
     await api
       .deleteCard(card._id)
@@ -81,8 +77,7 @@ function App() {
       .catch((err) => console.error(err));
   }
 
-  // Agregar nueva tarjeta
-  function handleAddPlaceSubmit(newCardData) {
+  {
     api
       .addCard(newCardData)
       .then((newCard) => {
