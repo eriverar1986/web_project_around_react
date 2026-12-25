@@ -22,7 +22,6 @@ function App() {
       .catch((err) => console.error(err));
   }, []);
 
-  // Abrir y cerrar popups
   function handleOpenPopup(popupData) {
     setPopup(popupData);
   }
@@ -31,7 +30,6 @@ function App() {
     setPopup(null);
   }
 
-  // Actualizar nombre y descripción del perfil
   function handleUpdateUser(data) {
     api
       .setUserInfo(data)
@@ -52,9 +50,9 @@ function App() {
       .catch((err) => console.error(err));
   }
 
-  async function handleCardLike(card) {
+  function handleCardLike(card) {
     const isLiked = card.isLiked;
-    await api
+    api
       .changeLikeCardStatus(card._id, !isLiked)
       .then((newCard) => {
         setCards((state) =>
@@ -66,8 +64,8 @@ function App() {
       .catch((err) => console.error(err));
   }
 
-  async function handleCardDelete(card) {
-    await api
+  function handleCardDelete(card) {
+    api
       .deleteCard(card._id)
       .then(() => {
         setCards((state) =>
@@ -77,7 +75,7 @@ function App() {
       .catch((err) => console.error(err));
   }
 
-  {
+  function handleAddPlaceSubmit(newCardData) {
     api
       .addCard(newCardData)
       .then((newCard) => {
